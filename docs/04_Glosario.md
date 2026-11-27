@@ -87,4 +87,4 @@ Registro de las operaciones comerciales de mostrador en Papelería Liz-Leo (toda
 ## 3.4. Entidad: `Proveedor`
 Distribuidores mayoristas de artículos escolares, de oficina y papelería que surten a Papelería Liz-Leo.
 
-- `id_proveedor` (PK), `razon_social`, `rfc`, `contacto_nombre`, `telefono`, `correo`, `dias_credito`, `direccion`.eedor` (PK), `razon_social`, `rfc`, `contacto_nombre`, `telefono`, `correo`, `dias_credito`, `direccion`.
+- `id_proveedor` (PK), `razon_social`, `rfc`, `contacto_nombre`, `telefono`, `correo`, `dias_credito`, `direccion`.
