@@ -17,21 +17,22 @@ La severidad de los riesgos se calcula combinando la Probabilidad ($P$) y el Imp
 - **Severidad = $P \times I$** $\rightarrow$ Baja (1-3), Moderada (4-6), Alta (8-9), Crítica (12)
 
 ```mermaid
-quadrantChart
-    title Matriz de Riesgos - Papelería Liz-Leo
-    x-axis "Baja Probabilidad" --> "Alta Probabilidad"
-    y-axis "Bajo Impacto" --> "Crítico Impacto"
-    quadrant-1 "Atención Inmediata (Prioridad Alta)"
-    quadrant-2 "Monitoreo Riguroso"
-    quadrant-3 "Riesgo Menor (Aceptable)"
-    quadrant-4 "Plan Preventivo Activo"
-    "R01: Cuello de botella en captura de inventario inicial": [0.85, 0.90]
-    "R02: Incompatibilidad con impresora térmica/periféricos": [0.45, 0.75]
-    "R03: Resistencia del personal y errores de captura": [0.70, 0.65]
-    "R04: Cortes de energía eléctrica y corrupción de BD": [0.60, 0.85]
-    "R05: Desajuste de stock por artículos sin código de barra": [0.75, 0.70]
-    "R06: Lanzamiento retrasado hacia temporada escolar": [0.50, 0.95]
-    "R07: Concurrencia de stock en ventas simultáneas": [0.35, 0.80]
+flowchart TD
+    subgraph Criticos ["Prioridad Alta / Críticos (Severidad >= 8) - Atención Inmediata"]
+        R01["R01: Cuello de botella en catálogo inicial (P=3, I=3, S=9)"]
+        R06["R06: Lanzamiento retrasado hacia temporada escolar (P=3, I=3, S=9)"]
+        R04["R04: Cortes de energía y corrupción de BD (P=2, I=4, S=8)"]
+    end
+
+    subgraph Moderados ["Prioridad Media / Moderados (Severidad 4 a 6) - Mitigación Activa"]
+        R03["R03: Resistencia del personal y errores de captura (P=3, I=2, S=6)"]
+        R05["R05: Desajuste por artículos sin código de barra (P=3, I=2, S=6)"]
+        R02["R02: Incompatibilidad con impresora/periféricos (P=2, I=3, S=6)"]
+    end
+
+    subgraph Bajos ["Prioridad Baja (Severidad <= 4) - Monitoreo Preventivo"]
+        R07["R07: Concurrencia de stock en ventas simultáneas (P=2, I=2, S=4)"]
+    end
 ```
 
 ---

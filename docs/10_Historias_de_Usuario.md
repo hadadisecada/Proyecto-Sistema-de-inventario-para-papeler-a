@@ -15,28 +15,33 @@ Cada historia de usuario está redactada bajo el formato estándar de la industr
 ## 2. Mapa de Épicas (Epic Hierarchy)
 
 ```mermaid
-mindmap
-  root((StockPapel Liz-Leo))
-    Épica 1: Punto de Venta y Mostrador
-      HU-01: Venta por Código de Barras
-      HU-02: Cobro de Servicios y Granel F1-F12
-      HU-03: Consulta Rápida de Precios y Stock
-      HU-04: Cobro en Efectivo y Cambio en MXN
-      HU-05: Cancelaciones y Devoluciones
-    Épica 2: Catálogo y Rotulado
-      HU-06: Alta y Gestión de SKUs en MXN
-      HU-07: Impresión de Etiquetas Code 128
-    Épica 3: Inventario, Despiece y Proveedores
-      HU-08: Recepción de Compras y Costo Ponderado
-      HU-09: Despiece Mayorista a Piezas Sueltas
-      HU-10: Registro de Mermas y Roturas
-      HU-11: Alertas de Stock Mínimo y Reorden
-      HU-12: Consulta de Kardex Multimovimiento
-    Épica 4: Auditoría, Reportes y Seguridad
-      HU-13: Auditoría Física con Conteo Ciego
-      HU-14: Reporte de Utilidad y Temporada Escolar
-      HU-15: Control de Acceso por Roles RBAC
-      HU-16: Respaldos Automáticos con WAL
+flowchart TD
+    Root["StockPapel Liz-Leo<br/><b>Product Backlog (73 SP)</b>"]
+
+    Root --> E1["Épica 1: Punto de Venta y Mostrador (21 SP)"]
+    Root --> E2["Épica 2: Catálogo y Rotulado (8 SP)"]
+    Root --> E3["Épica 3: Inventario, Despiece y Proveedores (26 SP)"]
+    Root --> E4["Épica 4: Auditoría, Reportes y Seguridad (18 SP)"]
+
+    E1 --> HU01["HU-01: Venta Código Barras"]
+    E1 --> HU02["HU-02: Cobro F1-F12 Servicios"]
+    E1 --> HU03["HU-03: Consulta Precios/Stock"]
+    E1 --> HU04["HU-04: Cobro Efectivo y Cambio"]
+    E1 --> HU05["HU-05: Cancelaciones y Devolución"]
+
+    E2 --> HU06["HU-06: Alta SKUs en MXN"]
+    E2 --> HU07["HU-07: Etiquetas Code 128"]
+
+    E3 --> HU08["HU-08: Recepción Proveedores"]
+    E3 --> HU09["HU-09: Despiece Mayorista"]
+    E3 --> HU10["HU-10: Registro de Mermas"]
+    E3 --> HU11["HU-11: Alertas Stock Mínimo"]
+    E3 --> HU12["HU-12: Kardex Inmutable"]
+
+    E4 --> HU13["HU-13: Auditoría Conteo Ciego"]
+    E4 --> HU14["HU-14: Reporte Utilidades"]
+    E4 --> HU15["HU-15: Control Roles RBAC"]
+    E4 --> HU16["HU-16: Respaldos con WAL"]
 ```
 
 ---
@@ -288,29 +293,29 @@ mindmap
 ## 5. Mapeo de Historias de Usuario hacia las Fases de UP
 
 ```mermaid
-gantt
-    title Plan de Implementación de Historias de Usuario por Fases UP
-    dateFormat  YYYY-MM-DD
-    section Fase Elaboración (Semanas 3 a 6)
-    HU-01: Venta con lector de barras          :done, e1_1, 2026-10-16, 2w
-    HU-02: Atajos F1-F12 servicios y granel    :done, e1_2, after e1_1, 1w
-    HU-04: Cobro en efectivo y cambio en MXN    :done, e1_3, after e1_1, 2w
-    HU-06: Catálogo de productos en MXN        :done, e1_4, 2026-10-16, 2w
-    HU-08: Recepción de mercancía mayorista    :active, e2_1, after e1_3, 2w
-    HU-09: Despiece caja a piezas sueltas      :active, e2_2, after e1_3, 2w
-    section Fase Construcción (Semanas 7 a 12)
-    HU-03: Consulta rápida de precios y stock  :c1_1, after e2_1, 1w
-    HU-05: Cancelaciones y reversión tickets   :c1_2, after c1_1, 1w
-    HU-10: Registro clasificado de mermas      :c1_3, after c1_1, 1w
-    HU-12: Kardex inmutable valorizado         :c1_4, after c1_3, 2w
-    HU-11: Alertas y compras temporada escolar :c2_1, after c1_4, 2w
-    HU-13: Auditoría física con conteo ciego   :c2_2, after c2_1, 2w
-    HU-14: Reporte de utilidades y ventas      :c2_3, after c2_1, 2w
-    HU-15: Perfiles RBAC y bitácora            :c3_1, after c2_3, 1w
-    HU-16: Respaldos automáticos con WAL       :c3_2, after c3_1, 1w
-    HU-07: Impresión de etiquetas internas     :c3_3, after c3_1, 1w
-    section Fase Transición (Semanas 13 a 15)
-    Validación en tienda física de Liz-Leo     :t1, after c3_2, 3w
+flowchart LR
+    subgraph FE ["Fase Elaboración - Semanas 3 a 6 (26 SP)"]
+        direction TB
+        E_HU1["HU-01, HU-02, HU-04<br/>Punto de Venta Base"]
+        E_HU2["HU-06<br/>Catálogo de Productos"]
+        E_HU3["HU-08, HU-09<br/>Recepción y Despiece"]
+        E_HU1 --> E_HU2 --> E_HU3
+    end
+
+    subgraph FC ["Fase Construcción - Semanas 7 a 12 (47 SP)"]
+        direction TB
+        C_HU1["HU-03, HU-05, HU-10, HU-12<br/>Kardex y Mermas"]
+        C_HU2["HU-11, HU-13, HU-14<br/>Alertas y Auditoría"]
+        C_HU3["HU-15, HU-16, HU-07<br/>Seguridad y Etiquetas"]
+        C_HU1 --> C_HU2 --> C_HU3
+    end
+
+    subgraph FT ["Fase Transición - Semanas 13 a 15"]
+        direction TB
+        T_HU1["Validación in situ en Tienda<br/>Capacitación y Go-Live"]
+    end
+
+    FE ==> FC ==> FT
 ```
 
 ---

@@ -16,21 +16,42 @@ Siguiendo el Proceso Unificado, durante la Fase de Inicio las estimaciones para 
 El ciclo de vida del proyecto contempla una duración total estimada de **14 a 15 semanas**, distribuidas a lo largo de las 4 fases fundamentales del Proceso Unificado:
 
 ```mermaid
-gantt
-    title Cronograma Global de Fases - Proceso Unificado
-    dateFormat  YYYY-MM-DD
-    section Inicio (Inception)
-    I1: Definición de visión y arquitectura preliminar :done, i1, 2026-10-01, 2w
-    section Elaboración (Elaboration)
-    E1: Línea base de arquitectura y POS básico         :active, e1, after i1, 2w
-    E2: Módulo de Compras, Despiece e Impresión POS     :e2, after e1, 2w
-    section Construcción (Construction)
-    C1: Módulos de Ajustes, Kardex y Auditoría Física   :c1, after e2, 2w
-    C2: Alertas de Stock Mínimo y Reportes de Utilidad :c2, after c1, 2w
-    C3: Gestión de Roles, Permisos y Respaldos          :c3, after c2, 2w
-    section Transición (Transition)
-    T1: Pruebas beta en tienda y carga de catálogo real :t1, after c3, 2w
-    T2: Capacitación, Go-Live y puesta en marcha        :t2, after t1, 1w
+flowchart LR
+    subgraph F1 ["Fase 1: Inicio - 2 semanas"]
+        direction TB
+        I1["I1: Visión, Alcance y ROI en MXN"]
+        M1(["Hito LCS: Objetivos Aprobados"])
+        I1 --> M1
+    end
+
+    subgraph F2 ["Fase 2: Elaboración - 4 semanas"]
+        direction TB
+        E1["E1: Línea Base Arquitectura y POS"]
+        E2["E2: Despiece e Impresión ESC/POS"]
+        M2(["Hito LCA: Arquitectura Probada"])
+        E1 --> E2 --> M2
+    end
+
+    subgraph F3 ["Fase 3: Construcción - 6 semanas"]
+        direction TB
+        C1["C1: Ajustes, Kardex y Auditoría"]
+        C2["C2: Alertas Stock y Utilidades"]
+        C3["C3: Roles, Seguridad y Backups"]
+        M3(["Hito IOC: Capacidad Operativa"])
+        C1 --> C2 --> C3 --> M3
+    end
+
+    subgraph F4 ["Fase 4: Transición - 3 semanas"]
+        direction TB
+        T1["T1: Pruebas en Tienda y 3,500 SKUs"]
+        T2["T2: Capacitación y Go-Live"]
+        M4(["Hito PR: Release Final en Vivo"])
+        T1 --> T2 --> M4
+    end
+
+    M1 ==> E1
+    M2 ==> C1
+    M3 ==> T1
 ```
 
 ### Tabla Resumen de Fases y Esfuerzo

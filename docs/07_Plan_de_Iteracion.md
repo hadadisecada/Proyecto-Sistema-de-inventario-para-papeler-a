@@ -27,21 +27,33 @@ El Proceso Unificado prescribe que la **primera iteración de la fase de Elabora
 ## 3. Desglose Detallado de Tareas (WBS de la Iteración E1)
 
 ```mermaid
-gantt
-    title Cronograma de Actividades - Iteración Elaboración 1 (E1)
-    dateFormat  YYYY-MM-DD
-    section Arquitectura & Base de Datos
-    Configurar entorno y esquema de BD       :done,    des1, 2026-10-20, 2d
-    Implementar capa de acceso a datos (ORM) :active,  des2, after des1, 2d
-    section Lógica de Negocio (Backend)
-    Servicio de Catálogo y Productos         :         des3, after des1, 3d
-    Servicio Transaccional de Ventas/Kardex  :         des4, after des2, 3d
-    section Interfaz de Usuario (Frontend)
-    Maquetado de pantalla de Punto de Venta  :         des5, 2026-10-22, 3d
-    Integración de lector de barras y atajos :         des6, after des5, 2d
-    section Pruebas & Integración
-    Pruebas de concurrencia y descarga stock :         des7, after des4, 2d
-    Demostración y evaluación con Liz-Leo    :         des8, after des7, 1d
+flowchart TD
+    subgraph S1 ["1. Arquitectura y Base de Datos"]
+        T1["T-01: Configurar entorno y esquema de BD (6h)"]
+        T2["T-02: Implementar capa de acceso ORM/Kardex (10h)"]
+        T1 --> T2
+    end
+
+    subgraph S2 ["2. Lógica de Negocio (Backend)"]
+        T3["T-03: Servicio de Catálogo y Productos (12h)"]
+        T4["T-04: Servicio Transaccional de Ventas (14h)"]
+        T2 --> T3
+        T2 --> T4
+    end
+
+    subgraph S3 ["3. Interfaz de Usuario (Frontend)"]
+        T5["T-05: Maquetado POS y modal de cobro (16h)"]
+        T6["T-06: Integración lector USB y atajos F1-F12 (10h)"]
+        T5 --> T6
+    end
+
+    subgraph S4 ["4. Pruebas y Evaluación"]
+        T7["T-07: Pruebas de concurrencia y descarga stock (8h)"]
+        T8["T-08: Demostración y evaluación con Liz-Leo (4h)"]
+        T4 --> T7
+        T6 --> T7
+        T7 --> T8
+    end
 ```
 
 ### Tabla de Asignación y Estimación de Esfuerzo
